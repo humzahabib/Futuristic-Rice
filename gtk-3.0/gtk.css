@@ -1,309 +1,452 @@
-/* Cyberpunk Thunar Theme - GTK3 */
+/* Offsec Grayscale Thunar Theme - GTK3 */
+/* Place in: ~/.config/gtk-3.0/gtk.css */
 
 /* Main window styling */
 .thunar window {
-    background-color: rgba(10, 10, 20, 0.95);
-    color: #00ddff;
-    font-family: 'JetBrainsMono Nerd Font', monospace;
-    font-weight: bold;
-    font-size: 13px;
+    background-color: #000000;
+    color: #e0e0e0;
+    font-family: 'Hack Nerd Font', 'JetBrains Mono', monospace;
+    font-size: 11px;
 }
 
 /* Toolbar styling */
 .thunar toolbar {
-    background: linear-gradient(135deg, rgba(10, 10, 20, 0.9), rgba(20, 10, 30, 0.9));
-    border-bottom: 2px solid #00ddff;
-    box-shadow: 0 2px 4px rgba(0, 221, 255, 0.3);
-    padding: 2px 2px;
-    min-height: 16px;
+    background: linear-gradient(180deg, #1a1a1a 0%, #0f0f0f 100%);
+    border-bottom: 1px solid #2a2a2a;
+    padding: 4px 8px;
+    min-height: 36px;
 }
 
 .thunar toolbar button {
-    background: rgba(0, 221, 255, 0.1);
-    border: 1px solid #00ddff;
-    border-radius: 4px;
-    color: #00ddff;
-    margin: 1px 2px;
-    padding: 4px 8px;
-    min-height: 16px;
-    transition: all 0.3s ease;
+    background: #0a0a0a;
+    border: 1px solid #2a2a2a;
+    border-radius: 3px;
+    color: #808080;
+    margin: 2px;
+    padding: 6px 12px;
+    min-height: 28px;
+    transition: all 0.2s ease;
 }
 
 .thunar toolbar button:hover {
-    background: rgba(255, 0, 221, 0.2);
-    border-color: #ff00dd;
-    color: #ff00dd;
-    box-shadow: 0 0 10px rgba(255, 0, 221, 0.4);
+    background: #1a1a1a;
+    border-color: #505050;
+    color: #e0e0e0;
 }
 
 .thunar toolbar button:active {
-    background: rgba(255, 0, 221, 0.3);
+    background: #2a2a2a;
+    transform: scale(0.98);
 }
 
 /* Location bar */
 .thunar .location-bar {
-    background: rgba(0, 221, 255, 0.1);
-    border: 1px solid #00ddff;
-    border-radius: 4px;
-    color: #00ddff;
-    padding: 2px 2px;
-    margin: 2px 2px;
-    min-height: 16px;
-    font-size: 12px;
+    background: #0a0a0a;
+    border: 1px solid #2a2a2a;
+    border-radius: 3px;
+    color: #e0e0e0;
+    padding: 6px 10px;
+    margin: 4px;
+    font-size: 11px;
 }
 
 .thunar .location-bar:focus {
-    border-color: #ff00dd;
-    box-shadow: 0 0 8px rgba(255, 0, 221, 0.5);
+    border-color: #505050;
+    background: #0f0f0f;
     outline: none;
 }
 
 /* Sidebar */
 .thunar .sidebar {
-    background: rgba(10, 10, 20, 0.8);
-    border-right: 1px solid #00ddff;
+    background: #0a0a0a;
+    border-right: 1px solid #2a2a2a;
     padding: 8px;
 }
 
 .thunar .sidebar row {
-    border-radius: 6px;
+    border-radius: 3px;
     margin: 2px 0;
     padding: 8px 12px;
-    transition: all 0.3s ease;
+    color: #808080;
+    transition: all 0.2s ease;
 }
 
 .thunar .sidebar row:hover {
-    background: rgba(0, 255, 221, 0.1);
-    color: #00ffdd;
+    background: #1a1a1a;
+    color: #e0e0e0;
 }
 
 .thunar .sidebar row:selected {
-    background: rgba(255, 0, 221, 0.2);
-    color: #ff00dd;
-    box-shadow: inset 3px 0 0 #ff00dd;
+    background: #2a2a2a;
+    color: #e0e0e0;
+    border-left: 2px solid #505050;
 }
 
 /* Main view area */
 .thunar .view {
-    background: rgba(10, 10, 20, 0.9);
-    color: #00ddff;
-    padding: 4px;
+    background: #000000;
+    color: #e0e0e0;
+    padding: 8px;
 }
 
 /* List view */
 .thunar treeview {
     background: transparent;
-    color: #00ddff;
+    color: #e0e0e0;
 }
 
 .thunar treeview:selected {
-    background: rgba(255, 0, 221, 0.2);
-    color: #ff00dd;
+    background: #2a2a2a;
+    color: #ffffff;
 }
 
 .thunar treeview row {
-    border-radius: 4px;
+    border-radius: 3px;
     margin: 1px 0;
-    padding: 4px 8px;
+    padding: 6px 8px;
     transition: all 0.2s ease;
 }
 
 .thunar treeview row:hover {
-    background: rgba(0, 221, 255, 0.1);
-    box-shadow: 0 0 5px rgba(0, 221, 255, 0.3);
+    background: #1a1a1a;
 }
 
 .thunar treeview row:selected {
-    background: rgba(255, 0, 221, 0.2);
-    color: #ff00dd;
-    box-shadow: 0 0 8px rgba(255, 0, 221, 0.4);
+    background: #2a2a2a;
+    color: #ffffff;
+    border-left: 2px solid #505050;
 }
 
 /* Icon view */
-.thunar .view {
+.thunar iconview {
     background: transparent;
-    color: #00ddff;
-    padding: 4px;
+    color: #e0e0e0;
 }
 
-.thunar .view:selected {
-    background: rgba(255, 0, 221, 0.2);
+.thunar iconview:selected {
+    background: #2a2a2a;
     border-radius: 3px;
-    color: #ff00dd;
+    color: #ffffff;
 }
 
-.thunar .view item {
-    border-radius: 8px;
+.thunar iconview item {
+    border-radius: 3px;
     padding: 8px;
-    transition: all 0.3s ease;
+    transition: all 0.2s ease;
 }
 
-.thunar .view item:hover {
-    background: rgba(0, 221, 255, 0.1);
-    box-shadow: 0 0 10px rgba(0, 221, 255, 0.3);
+.thunar iconview item:hover {
+    background: #1a1a1a;
 }
 
-.thunar .view item:selected {
-    background: rgba(255, 0, 221, 0.2);
-    color: #ff00dd;
-    box-shadow: 0 0 15px rgba(255, 0, 221, 0.4);
+.thunar iconview item:selected {
+    background: #2a2a2a;
+    color: #ffffff;
+    border: 1px solid #505050;
 }
 
 /* Statusbar */
 .thunar statusbar {
-    background: linear-gradient(135deg, rgba(10, 10, 20, 0.9), rgba(20, 10, 30, 0.9));
-    border-top: 1px solid #00ddff;
-    color: #00ddff;
+    background: #0f0f0f;
+    border-top: 1px solid #2a2a2a;
+    color: #808080;
     padding: 6px 12px;
+    font-size: 10px;
 }
 
 /* Scrollbars */
 .thunar scrollbar {
-    background: rgba(0, 221, 255, 0.1);
-    border-radius: 10px;
+    background: #0a0a0a;
+    border-radius: 0;
 }
 
 .thunar scrollbar slider {
-    background: linear-gradient(135deg, #00ddff, #ff00dd);
-    border-radius: 10px;
-    min-height: 20px;
-    transition: all 0.3s ease;
+    background: #2a2a2a;
+    border: 1px solid #1a1a1a;
+    border-radius: 0;
+    min-height: 40px;
+    min-width: 12px;
+    transition: all 0.2s ease;
 }
 
 .thunar scrollbar slider:hover {
-    background: linear-gradient(135deg, #ff00dd, #ffaa00);
-    box-shadow: 0 0 10px rgba(255, 0, 221, 0.5);
+    background: #505050;
+}
+
+.thunar scrollbar slider:active {
+    background: #808080;
 }
 
 /* Menu styling */
 .thunar menu {
-    background: rgba(10, 10, 20, 0.95);
-    border: 1px solid #00ddff;
-    border-radius: 8px;
-    box-shadow: 0 5px 20px rgba(0, 221, 255, 0.3);
-    padding: 8px;
+    background: #0f0f0f;
+    border: 2px solid #2a2a2a;
+    border-radius: 4px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.8);
+    padding: 4px;
 }
 
 .thunar menuitem {
-    border-radius: 6px;
-    color: #00ddff;
+    border-radius: 3px;
+    color: #808080;
     padding: 8px 12px;
-    transition: all 0.3s ease;
+    transition: all 0.2s ease;
 }
 
 .thunar menuitem:hover {
-    background: rgba(255, 0, 221, 0.2);
-    color: #ff00dd;
-    box-shadow: 0 0 8px rgba(255, 0, 221, 0.4);
+    background: #1a1a1a;
+    color: #e0e0e0;
+}
+
+.thunar separator {
+    background: #2a2a2a;
+    margin: 4px 0;
+    min-height: 1px;
 }
 
 /* Dialog boxes */
 .thunar dialog {
-    background: rgba(10, 10, 20, 0.95);
-    border: 2px solid #00ddff;
-    border-radius: 12px;
-    box-shadow: 0 10px 30px rgba(0, 221, 255, 0.3);
-    color: #00ddff;
+    background: #0f0f0f;
+    border: 2px solid #2a2a2a;
+    border-radius: 4px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.9);
+    color: #e0e0e0;
 }
 
 .thunar dialog headerbar {
-    background: linear-gradient(135deg, rgba(0, 221, 255, 0.2), rgba(255, 0, 221, 0.2));
-    border-bottom: 1px solid #00ddff;
-    color: #00ddff;
+    background: linear-gradient(180deg, #1a1a1a 0%, #0f0f0f 100%);
+    border-bottom: 1px solid #2a2a2a;
+    color: #e0e0e0;
+    min-height: 40px;
 }
 
 .thunar dialog button {
-    background: rgba(0, 221, 255, 0.1);
-    border: 1px solid #00ddff;
-    border-radius: 6px;
-    color: #00ddff;
+    background: #1a1a1a;
+    border: 1px solid #2a2a2a;
+    border-radius: 3px;
+    color: #808080;
     padding: 8px 16px;
-    transition: all 0.3s ease;
+    transition: all 0.2s ease;
 }
 
 .thunar dialog button:hover {
-    background: rgba(255, 0, 221, 0.2);
-    border-color: #ff00dd;
-    color: #ff00dd;
-    box-shadow: 0 0 10px rgba(255, 0, 221, 0.4);
+    background: #2a2a2a;
+    border-color: #505050;
+    color: #e0e0e0;
 }
 
 .thunar dialog button.suggested-action {
-    background: linear-gradient(135deg, #00ff00, #00ddff);
-    color: #0a0a14;
+    background: #2a2a2a;
+    border-color: #505050;
+    color: #ffffff;
 }
 
 .thunar dialog button.suggested-action:hover {
-    background: linear-gradient(135deg, #00ffdd, #ff00dd);
-    box-shadow: 0 0 15px rgba(0, 255, 221, 0.5);
+    background: #505050;
+    border-color: #808080;
 }
 
 .thunar dialog button.destructive-action {
-    background: linear-gradient(135deg, #ff0000, #ff5555);
-    color: #f8f8f2;
+    background: #2a2a2a;
+    border-color: #505050;
+    color: #e0e0e0;
 }
 
 .thunar dialog button.destructive-action:hover {
-    background: linear-gradient(135deg, #ff5555, #ff00dd);
-    box-shadow: 0 0 15px rgba(255, 0, 0, 0.5);
+    background: #3a3a3a;
+    border-color: #606060;
 }
 
 /* Progress bars */
 .thunar progressbar {
-    background: rgba(0, 221, 255, 0.1);
-    border-radius: 10px;
+    background: #1a1a1a;
+    border: 1px solid #2a2a2a;
+    border-radius: 2px;
+    min-height: 8px;
 }
 
 .thunar progressbar progress {
-    background: linear-gradient(90deg, #00ddff, #ff00dd, #ffaa00);
-    border-radius: 10px;
+    background: linear-gradient(90deg, #2a2a2a, #505050);
+    border-radius: 2px;
     transition: all 0.3s ease;
 }
 
 /* Tooltips */
 .thunar tooltip {
-    background: rgba(10, 10, 20, 0.95);
-    border: 1px solid #00ddff;
-    border-radius: 6px;
-    box-shadow: 0 5px 15px rgba(0, 221, 255, 0.3);
-    color: #00ddff;
-    padding: 8px 12px;
+    background: #0a0a0a;
+    border: 1px solid #2a2a2a;
+    border-radius: 3px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.8);
+    color: #e0e0e0;
+    padding: 6px 10px;
+    font-size: 10px;
 }
 
 /* Entry fields */
 .thunar entry {
-    background: rgba(0, 221, 255, 0.1);
-    border: 1px solid #00ddff;
-    border-radius: 6px;
-    color: #00ddff;
-    padding: 2px 2px;
-    transition: all 0.3s ease;
+    background: #0a0a0a;
+    border: 1px solid #2a2a2a;
+    border-radius: 3px;
+    color: #e0e0e0;
+    padding: 6px 10px;
+    transition: all 0.2s ease;
 }
 
 .thunar entry:focus {
-    border-color: #ff00dd;
-    box-shadow: 0 0 10px rgba(255, 0, 221, 0.4);
+    border-color: #505050;
+    background: #0f0f0f;
     outline: none;
 }
 
 .thunar entry selection {
-    background: rgba(255, 0, 221, 0.3);
-    color: #ff00dd;
+    background: #2a2a2a;
+    color: #ffffff;
 }
 
-/* Separator */
-.thunar separator {
-    background: linear-gradient(90deg, transparent, #ff00dd, transparent);
-    margin: 4px 0;
+.thunar entry placeholder {
+    color: #505050;
 }
 
-/* Animation keyframes */
-@keyframes cyber-glow {
-    0% { box-shadow: 0 0 5px rgba(0, 221, 255, 0.3); }
-    50% { box-shadow: 0 0 20px rgba(255, 0, 221, 0.6); }
-    100% { box-shadow: 0 0 5px rgba(0, 221, 255, 0.3); }
+/* Context menu */
+.thunar .context-menu {
+    background: #0f0f0f;
+    border: 2px solid #2a2a2a;
+    border-radius: 4px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.8);
 }
 
-.thunar .cyber-pulse {
-    animation: cyber-glow 2s ease-in-out infinite;
+/* Pathbar (breadcrumb) */
+.thunar .path-bar button {
+    background: transparent;
+    border: none;
+    color: #808080;
+    padding: 4px 8px;
+    transition: all 0.2s ease;
+}
+
+.thunar .path-bar button:hover {
+    background: #1a1a1a;
+    color: #e0e0e0;
+}
+
+.thunar .path-bar button:active {
+    background: #2a2a2a;
+}
+
+/* Search bar */
+.thunar searchbar {
+    background: #0a0a0a;
+    border: 1px solid #2a2a2a;
+    border-radius: 3px;
+}
+
+/* File/folder labels */
+.thunar label {
+    color: #e0e0e0;
+}
+
+.thunar label.dim-label {
+    color: #505050;
+}
+
+/* Selection highlight */
+.thunar *:selected {
+    background: #2a2a2a;
+    color: #ffffff;
+}
+
+/* Headerbar */
+.thunar headerbar {
+    background: linear-gradient(180deg, #1a1a1a 0%, #0f0f0f 100%);
+    border-bottom: 1px solid #2a2a2a;
+    color: #e0e0e0;
+    min-height: 40px;
+}
+
+.thunar headerbar button {
+    background: #0a0a0a;
+    border: 1px solid #2a2a2a;
+    border-radius: 3px;
+    color: #808080;
+    margin: 2px;
+    padding: 6px 12px;
+}
+
+.thunar headerbar button:hover {
+    background: #1a1a1a;
+    border-color: #505050;
+    color: #e0e0e0;
+}
+
+/* Paned separator */
+.thunar paned separator {
+    background: #2a2a2a;
+    min-width: 1px;
+    min-height: 1px;
+}
+
+/* Notebook tabs */
+.thunar notebook {
+    background: #000000;
+}
+
+.thunar notebook header {
+    background: #0a0a0a;
+    border-bottom: 1px solid #2a2a2a;
+}
+
+.thunar notebook tab {
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 3px 3px 0 0;
+    color: #808080;
+    padding: 8px 16px;
+    transition: all 0.2s ease;
+}
+
+.thunar notebook tab:hover {
+    background: #1a1a1a;
+    color: #e0e0e0;
+}
+
+.thunar notebook tab:checked {
+    background: #000000;
+    border-color: #2a2a2a;
+    border-bottom-color: transparent;
+    color: #e0e0e0;
+}
+
+/* Combo boxes */
+.thunar combobox button {
+    background: #0a0a0a;
+    border: 1px solid #2a2a2a;
+    border-radius: 3px;
+    color: #808080;
+    padding: 6px 10px;
+}
+
+.thunar combobox button:hover {
+    background: #1a1a1a;
+    border-color: #505050;
+    color: #e0e0e0;
+}
+
+/* Spinners/loading indicators */
+.thunar spinner {
+    color: #505050;
+}
+
+/* Grid lines (if used) */
+.thunar grid {
+    border-color: #1a1a1a;
+}
+
+/* Misc borders */
+.thunar frame {
+    border: 1px solid #2a2a2a;
+}
+
+/* Ensure all text is properly styled */
+.thunar * {
+    font-family: 'Hack Nerd Font', 'JetBrains Mono', monospace;
 }

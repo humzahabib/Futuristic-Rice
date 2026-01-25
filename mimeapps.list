@@ -1,0 +1,5 @@
+[Default Applications]
+application/x-zerosize=org.kde.ark.desktop
+
+[Added Associations]
+application/x-zerosize=org.kde.ark.desktop;

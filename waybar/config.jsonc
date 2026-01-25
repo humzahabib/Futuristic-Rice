@@ -1,164 +1,180 @@
 {
     "layer": "top",
     "position": "top",
-    "height": 30,
-    "margin-top": 0,
-    "margin-left": 0,
-    "margin-right": 0,
+    "height": 32,
+    "spacing": 0,
+    "margin-top": 5,
+    "margin-left": 10,
+    "margin-right": 10,
+    
     "modules-left": [
+        "custom/launcher",
         "hyprland/workspaces",
-        "custom/separator",
-        "hyprland/window",
-        "custom/separator",
-        "hyprland/submap",
+        "hyprland/window"
     ],
+    
     "modules-center": [
-        "custom/netstatus",
-	"custom/separator",
-        "custom/arch",
-	"custom/separator",
         "clock"
     ],
+    
     "modules-right": [
+        "tray",
         "idle_inhibitor",
-        "custom/separator",
-        "network",
-        "custom/separator",
         "pulseaudio",
-        "custom/separator",
-        "temperature",
-        "custom/separator",
+        "network",
+        "bluetooth",
         "battery",
-        "custom/separator"
+        "custom/notification",
+        "custom/powermenu"
     ],
-    "idle_inhibitor": {
-    "format": "{icon}",
-    "format-icons": {
-        "activated": "",
-        "deactivated": ""
-      }
+
+    // Modules configuration
+    "custom/launcher": {
+        "format": " >_ ",
+        "on-click": "rofi -show drun",
+        "tooltip": false
     },
+
     "hyprland/workspaces": {
-        "format": "{name}",
+        "format": "[{id}]",
         "on-click": "activate",
-        "sort-by-number": true,
-        "on-scroll-up": "hyprctl dispatch workspace e+1",
-        "on-scroll-down": "hyprctl dispatch workspace e-1"
+        "all-outputs": true,
+        "active-only": false,
+        "persistent-workspaces": {
+            "1": [],
+            "2": [],
+            "3": [],
+            "4": [],
+            "5": []
+        }
     },
-    
-    "hyprland/submap": {
-        "format": "{}",
-        "tooltip": false
-    },
-    
+
     "hyprland/window": {
-        "format": "{title}",
-        "max-length": 25,
+        "format": "{}",
+        "max-length": 50,
+        "separate-outputs": true,
         "rewrite": {
-            "(.*) — Mozilla Firefox": " $1",
-            "(.*)Code(.*)": "  VS Code",
-            "(.*)~(.*)": "  Kitty",
-            "(.*)pacman(.*)": "  Kitty",
-            "(.*)nvim(.*)": "  Neovim $1",
-            "Spotify": " Spotify"
+            "": "[ TERMINAL ]"
+        }
     },
-        "separate-outputs": true
-    },
-    
-    "custom/arch": {
-        "format": "󰣇",
-        "tooltip": false,
-        "on-click": "rofi -show drun"
-    },
-    
-    "custom/netstatus": {
-        "exec": "echo '{\"text\":\"CONNECTED TO GRID\", \"tooltip\":\"UPLINK STATUS: ACTIVE | ENCRYPTED: TRUE\"}'",
-        "return-type": "json",
-        "interval": 10
-    },
-    
-    "custom/separator": {
-        "format": "//",
-        "interval": "once",
-        "tooltip": false
-    },
-    
+
     "clock": {
         "interval": 1,
-        "format": "{:%H:%M:%S}",
-        "format-alt": "{:%Y-%m-%d}",
-        "tooltip-format": "<span color='#ff00ff'><big>{:%B %Y}</big></span>\n<tt>{calendar}</tt>",
+        "format": "[ {:%H:%M:%S} ]",
+        "format-alt": "[ {:%Y-%m-%d %H:%M:%S} ]",
+        "tooltip-format": "<tt><small>{calendar}</small></tt>",
         "calendar": {
-            "mode": "month",
+            "mode": "year",
+            "mode-mon-col": 3,
+            "weeks-pos": "right",
             "on-scroll": 1,
             "format": {
-                "months": "<span color='#ffaa00'>{}</span>",
-                "weekdays": "<span color='#00ffff'>{}</span>",
-                "today": "<span color='#ff00ff'><b>{}</b></span>"
+                "months": "<span color='#00ff41'><b>{}</b></span>",
+                "days": "<span color='#00ff41'><b>{}</b></span>",
+                "weeks": "<span color='#00b428'><b>W{}</b></span>",
+                "weekdays": "<span color='#39ff14'><b>{}</b></span>",
+                "today": "<span color='#000000' background='#00ff41'><b><u>{}</u></b></span>"
             }
         },
         "actions": {
-            "on-click": "mode",
-            "on-click-right": "mode"
+            "on-click-right": "mode",
+            "on-scroll-up": "shift_up",
+            "on-scroll-down": "shift_down"
         }
     },
-    
-    "temperature": {
-        "critical-threshold": 80,
-        "interval": 1,
-        "format": "󰔏 {temperatureC}°C",
-        "format-critical": "󱃂 {temperatureC}°C!",
-        "tooltip": false
+
+    "tray": {
+        "icon-size": 16,
+        "spacing": 8
     },
-    
-    "battery": {
-        "bat": "BAT0",
-        "adapter": "AC",
-        "interval": 10,
-        "format": "{icon} {capacity}%",
-        "format-icons": ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
-        "format-charging": "󰂄 {capacity}%",
-        "format-plugged": "󰚥 {capacity}%",
-        "format-critical": "󰂃 {capacity}%",
-        "states": {
-            "good": 95,
-            "warning": 30,
-            "critical": 15
-        }
-    },
-    
-    "network": {
-        "format-wifi": "󰖩 {signalStrength}%",
-        "format-ethernet": "󰈀 {ifname}",
-        "format-disconnected": "󰖪 OFFLINE",
-        "tooltip-format": "{ifname} via {gwaddr}",
-        "tooltip-format-wifi": "{essid} ({signalStrength}%)",
-        "tooltip-format-ethernet": "{ifname} {ipaddr}/{cidr}",
-        "tooltip-format-disconnected": "Disconnected",
-        "max-length": 20,
-        "on-click": "nm-connection-editor"
+
+    "idle_inhibitor": {
+        "format": "{icon}",
+        "format-icons": {
+            "activated": "[ ACTIVE ]",
+            "deactivated": "[ IDLE ]"
+        },
+        "tooltip": true
     },
 
     "pulseaudio": {
         "format": "{icon} {volume}%",
-        "format-bluetooth": "󰂰 {volume}%",
-        "format-muted": "󰝟",
+        "format-muted": "[ MUTED ]",
         "format-icons": {
-            "headphone": "󰋋",
-            "hands-free": "󰋎",
-            "headset": "󰋎",
-            "phone": "󰏲",
-            "portable": "󰄝",
-            "car": "󰄋",
-            "default": ["󰕿", "󰖀", "󰕾"]
+            "headphone": "[ HP ]",
+            "hands-free": "[ HF ]",
+            "headset": "[ HS ]",
+            "phone": "[ PH ]",
+            "portable": "[ PT ]",
+            "car": "[ CAR ]",
+            "default": "[ VOL ]"
         },
+        "scroll-step": 5,
         "on-click": "pavucontrol",
-        "scroll-step": 5
+        "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+        "tooltip-format": "{desc} | {volume}%"
     },
-    
-    "custom/power": {
-        "format": "󰐥",
+
+    "network": {
+        "format-wifi": "[ NET {signalStrength}% ]",
+        "format-ethernet": "[ ETH ]",
+        "format-disconnected": "[ DISCONNECTED ]",
+        "tooltip-format": "{ifname}: {ipaddr}/{cidr}",
+        "tooltip-format-wifi": "{essid} ({signalStrength}%)\n{ipaddr}/{cidr}",
+        "tooltip-format-ethernet": "{ifname}\n{ipaddr}/{cidr}",
+        "on-click": "nm-connection-editor",
+        "on-click-right": "kitty --title 'Network Manager' nmtui"
+    },
+
+    "bluetooth": {
+        "format": "[ BT ]",
+        "format-disabled": "[ BT OFF ]",
+        "format-connected": "[ BT {num_connections} ]",
+        "format-connected-battery": "[ BT {device_battery_percentage}% ]",
+        "tooltip-format": "{controller_alias}\t{controller_address}",
+        "tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{device_enumerate}",
+        "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
+        "tooltip-format-enumerate-connected-battery": "{device_alias}\t{device_address}\t{device_battery_percentage}%",
+        "on-click": "blueman-manager",
+        "on-click-right": "rfkill toggle bluetooth"
+    },
+
+    "battery": {
+        "states": {
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "[ BAT {capacity}% ]",
+        "format-charging": "[ CHG {capacity}% ]",
+        "format-plugged": "[ AC {capacity}% ]",
+        "format-full": "[ FULL ]",
+        "tooltip-format": "{timeTo}\n{capacity}% - {power}W"
+    },
+
+    "custom/notification": {
         "tooltip": false,
-        "on-click": "rofi -show power-menu -modi power-menu:~/.local/bin/rofi-power-menu"
+        "format": "[ NOTIF {} ]",
+        "format-icons": {
+            "notification": "",
+            "none": "",
+            "dnd-notification": "",
+            "dnd-none": "",
+            "inhibited-notification": "",
+            "inhibited-none": "",
+            "dnd-inhibited-notification": "",
+            "dnd-inhibited-none": ""
+        },
+        "return-type": "json",
+        "exec-if": "which swaync-client",
+        "exec": "swaync-client -swb",
+        "on-click": "swaync-client -t -sw",
+        "on-click-right": "swaync-client -d -sw",
+        "escape": true
+    },
+
+    "custom/powermenu": {
+        "format": "[ PWR ]",
+        "on-click": "~/.config/waybar/scripts/powermenu.sh",
+        "tooltip": false
     }
 }

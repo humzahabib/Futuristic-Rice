@@ -1,0 +1,32 @@
+# Wofi Configuration - Offsec Theme
+# Save to ~/.config/wofi/config
+
+# Window settings
+width=600
+height=400
+location=center
+show=drun
+prompt=Search...
+filter_rate=100
+allow_markup=true
+no_actions=true
+halign=fill
+orientation=vertical
+content_halign=fill
+insensitive=true
+allow_images=true
+image_size=24
+gtk_dark=true
+
+# Display settings
+columns=1
+normal_window=false
+layer=overlay
+term=kitty
+hide_scroll=false
+matching=contains
+sort_order=default
+
+# Key bindings
+key_expand=Tab
+key_exit=Escape

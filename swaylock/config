@@ -1,63 +1,41 @@
-# Offsec Grayscale Swaylock Config
+# Basic but effective cyberpunk swaylock config
 # Save to ~/.config/swaylock/config
 
-# Core effects
+# Core effects that definitely work
 screenshots
-effect-blur=7x5
-effect-vignette=0.3:0.8
-effect-greyscale
+effect-blur=8x2
+effect-vignette=0.5:0.5
 indicator
 
-# Default state - dark gray ring
-inside-color=00000099
-ring-color=808080cc
+# Cyberpunk colors - simplified but effective
+inside-color=000000aa
+ring-color=ff00ffaa
 line-color=00000000
-key-hl-color=e0e0e0ff
-text-color=e0e0e0ff
-separator-color=00000000
+key-hl-color=00ddffff
+text-color=00ddffff
 
-# Clear state (when no input)
-inside-clear-color=0a0a0a99
-ring-clear-color=505050cc
-text-clear-color=e0e0e0ff
-line-clear-color=00000000
+#Clear Color
+inside-clear-color=000000aa
+ring-clear-color=ff00ffaa
+text-clear-color=00ddffff
+line-clear-color=00ddffff
 
-# Wrong password - subtle gray/dark
-inside-wrong-color=1a1a1a99
-ring-wrong-color=2a2a2acc
-text-wrong-color=808080ff
-line-wrong-color=00000000
+# Wrong auth colors - red themed
+inside-wrong-color=aa0000aa
+ring-wrong-color=ff0000aa
+text-wrong-color=ff0000ff
 
-# Verifying state - slightly brighter
-inside-ver-color=0f0f0f99
-ring-ver-color=505050cc
-text-ver-color=e0e0e0ff
-line-ver-color=00000000
+# Verifying colors - blue themed
+inside-ver-color=0000aaaa
+ring-ver-color=0000ffaa
+text-ver-color=0000ffff
 
-# Indicator styling
-indicator-radius=120
-indicator-thickness=12
-indicator-caps-lock
-
-# Clock display
+# Other settings
+indicator-radius=100
+indicator-thickness=10
 clock
 timestr=%H:%M:%S
-datestr=%a, %b %d
 
-# Text styling
-font=Hack Nerd Font
-font-size=14
-
-# Minimal interface
+# Make it more minimal
 hide-keyboard-layout
-show-failed-attempts
-
-# Grace period and fade
-grace=2
-grace-no-mouse
-grace-no-touch
-fade-in=0.3
-
-# Positioning
-indicator-x-position=960
-indicator-y-position=540
+indicator-caps-lock
